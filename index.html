@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="flex flex-col items-center gap-5 mt-10">
+    <form
+      class="flex flex-col rounded-[40px] py-5 gap-3 w-[500px] justify-center items-center bg-white shadow-lg"
+      action=""
+    >
+      <input
+        class="w-[400px] bg-transparent rounded-[40px] border-2 outline-none pl-[40px]"
+        placeholder="Ismingizni kiriting"
+        type="text"
+      />
+      <input
+        class="w-[400px] bg-transparent rounded-[40px] border-2 outline-none pl-[40px]"
+        placeholder="Yoshingizni kiriting"
+        type="number"
+      />
+      <input
+        class="w-[400px] bg-transparent rounded-[40px] border-2 outline-none pl-[40px]"
+        placeholder="Telefon raqamingizni kiriting"
+        type="number"
+      />
+      <input
+        class="w-[400px] bg-transparent rounded-[40px] border-2 outline-none pl-[40px]"
+        placeholder="Guruhingizni kiriting"
+        type="text"
+      />
+      <input
+        class="w-[400px] bg-transparent rounded-[40px] border-2 outline-none pl-[40px]"
+        placeholder="Ustozingizni ismini kiriting"
+        type="text"
+      />
+      <button
+        type="button"
+        class="btn bg-black text-white text-[20px] flex justify-center items-center w-[200px] h-[50px] rounded-[40px]"
+      >
+        ADD
+      </button>
+    </form>
+
+    <div id="result" class="w-[500px] flex flex-col bg-white shadow-sm"></div>
+
+    <script>
+      let form = document.querySelector("form");
+      let btn = document.querySelector(".btn");
+      let result = document.getElementById("result");
+      let student = [];
+
+      let oquvchi = () => {
+        result.innerHTML = "";
+        student.map((v) => {
+          let box = document.createElement("div");
+          box.className =
+            "border rounded-[20px] p-3 shadow flex justify-between";
+          box.innerHTML = `
+        <img src="./guest.webp" alt="guest" class="w-16 h-16 rounded-full object-cover" />
+            <p ><b>ID:</b> ${v.id}</p>
+            <p><b>Ism:</b> ${v.fullname}</p>
+            <p><b>Yosh:</b> ${v.age}</p>
+            <p><b>Tel:</b> ${v.phone}</p>
+            <p><b>Guruh:</b> ${v.group}</p>
+            <p><b>Ustoz:</b> ${v.teacher}</p>
+          `;
+          result.appendChild(box);
+        });
+      };
+
+      let Creatnewstudent = () => {
+        let nstudent = {
+          id: student.length + 1,
+          fullname: form[0].value,
+          age: form[1].value,
+          phone: form[2].value,
+          group: form[3].value,
+          teacher: form[4].value,
+        };
+        student.push(nstudent);
+        oquvchi();
+
+        for (let i = 0; i < 5; i++) {
+          form[i].value = "";
+        }
+      };
+
+      btn.addEventListener("click", Creatnewstudent);
+    </script>
+  </body>
+</html>
